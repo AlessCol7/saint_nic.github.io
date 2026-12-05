@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎅 Sofia's Saint Nicholas AI Toybox: Cinema, Music & Simulations 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Syne:wght@700;800&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-winter: #070d1f;
+      --glass-card: rgba(16, 28, 56, 0.90);
+      --glass-border: rgba(255, 209, 102, 0.38);
+      --gold-star: #ffd166;
+      --santa-red: #e63946;
+      --holly-green: #06d6a0;
+      --ice-cyan: #4cc9f0;
+      --neon-pink: #f72585;
+      --snow-white: #f8fafc;
+      --frost-silver: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-winter);
+      color: var(--snow-white);
+      font-family: 'Fredoka', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(255, 209, 102, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 15% 30%, rgba(230, 57, 70, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(76, 201, 240, 0.18) 0%, transparent 50%),
+        linear-gradient(180deg, #040917 0%, #0d1f3d 50%, #040916 100%);
+      background-attachment: fixed;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .candy-cane-bar {
+      height: 14px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #e63946 0px,
+        #e63946 16px,
+        #ffffff 16px,
+        #ffffff 32px,
+        #06d6a0 32px,
+        #06d6a0 48px
+      );
+      border-bottom: 2px solid var(--gold-star);
+      position: relative;
+      z-index: 5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      background: linear-gradient(155deg, rgba(24, 44, 82, 0.92) 0%, rgba(11, 22, 46, 0.95) 100%);
+      backdrop-filter: blur(16px);
+      border: 2.5px solid var(--gold-star);
+      border-radius: 30px;
+      padding: 30px 24px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 209, 102, 0.25);
+    }
+
+    .holiday-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--santa-red), var(--neon-pink));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 30px;
+      margin-bottom: 10px;
+    }
+
+    .festive-icons {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .jingle-icon {
+      display: inline-block;
+      animation: jingleSwing 2s ease-in-out infinite alternate;
+    }
+    .jingle-icon:nth-child(2) { animation-delay: 0.25s; }
+    .jingle-icon:nth-child(3) { animation-delay: 0.5s; }
+    .jingle-icon:nth-child(4) { animation-delay: 0.75s; }
+
+    @keyframes jingleSwing {
+      0% { transform: translateY(0) rotate(-6deg); }
+      100% { transform: translateY(-8px) rotate(6deg); }
+    }
+
+    h1.workshop-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4.2vw, 2.85rem);
+      background: linear-gradient(90deg, #fff 0%, var(--gold-star) 48%, var(--ice-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--frost-silver);
+      max-width: 780px;
+      margin: 0 auto 18px auto;
+    }
+
+    .chapters-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(6, 14, 30, 0.82);
+      padding: 12px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 209, 102, 0.25);
+    }
+
+    .nav-btn {
+      background: rgba(24, 48, 82, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      color: var(--frost-silver);
+      padding: 9px 16px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold-star);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold-star), #f4a261);
+      color: #081226;
+      border-color: #fff;
+      box-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+    }
+
+    .chapter-page {
+      display: none;
+      animation: pageFade 0.4s ease;
+    }
+    .chapter-page.active-page { display: block; }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .workshop-panel {
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 32px 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.25);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chapter-badge {
+      background: rgba(6, 214, 160, 0.18);
+      color: var(--holly-green);
+      border: 1px solid var(--holly-green);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 15px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.75rem;
+      color: var(--gold-star);
+    }
+
+    /* Fast-paced visual grid for portals + bite-sized "How the AI Brain Works" badge */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 18px 0;
+    }
+
+    .portal-card {
+      background: rgba(11, 24, 48, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-star);
+      box-shadow: 0 12px 28px rgba(255, 209, 102, 0.22);
+    }
+
+    .brain-pill {
+      background: rgba(76, 201, 240, 0.14);
+      border-left: 4px solid var(--ice-cyan);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    .brain-pill strong {
+      color: var(--ice-cyan);
+    }
+
+    .free-tag {
+      display: inline-block;
+      background: rgba(6, 214, 160, 0.18);
+      color: var(--holly-green);
+      border: 1px solid var(--holly-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Interactive Simulators */
+    .sim-box {
+      background: rgba(6, 14, 30, 0.94);
+      border: 2px solid var(--ice-cyan);
+      border-radius: 24px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .festive-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gold-star);
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #13284c;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .prompt-display {
+      background: #040914;
+      color: var(--holly-green);
+      font-family: 'Fira Code', monospace;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-top: 12px;
+      border: 1px solid rgba(6, 214, 160, 0.35);
+      font-size: 0.95rem;
+    }
+
+    /* Synth Pads */
+    .pads-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .sound-pad {
+      background: linear-gradient(145deg, #1b3b69, #0e2240);
+      border: 2px solid var(--gold-star);
+      border-radius: 16px;
+      padding: 14px 8px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s;
+    }
+
+    .sound-pad:hover { transform: translateY(-3px); border-color: var(--holly-green); }
+    .sound-pad:active { transform: scale(0.94); }
+
+    /* Interactive Neural Network Boot Sorter */
+    .nn-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 740px) { .nn-stage { grid-template-columns: 1fr; } }
+
+    .nn-box {
+      background: rgba(20, 42, 74, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .clue-btn {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--ice-cyan);
+      background: #0d2240;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .clue-btn.on {
+      background: var(--holly-green);
+      color: #051626;
+      border-color: #fff;
+    }
+
+    /* Quick 1-Click Quiz */
+    .quick-check {
+      background: rgba(11, 24, 48, 0.92);
+      border: 1.5px solid rgba(255, 209, 102, 0.35);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+
+    .quiz-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .q-btn {
+      background: #18325c;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .q-btn:hover { border-color: var(--gold-star); }
+    .q-btn.ok { background: rgba(6, 214, 160, 0.26) !important; border-color: var(--holly-green) !important; }
+    .q-btn.no { background: rgba(230, 57, 70, 0.28) !important; border-color: var(--santa-red) !important; }
+
+    .btn-festive {
+      background: linear-gradient(135deg, var(--gold-star), #f4a261);
+      color: #081226;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(255, 209, 102, 0.35);
+      transition: transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-festive:hover { transform: translateY(-2px) scale(1.03); }
+    .btn-festive.red { background: linear-gradient(135deg, var(--santa-red), var(--neon-pink)); color: #fff; }
+    .btn-festive.green { background: linear-gradient(135deg, var(--holly-green), var(--ice-cyan)); color: #051626; }
+    .btn-festive.glass { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: none; }
+
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  
+    /* Logical Sequence Puzzle (Non-Code, Concept Ordering) */
+    .seq-puzzle-box {
+      background: rgba(10, 20, 44, 0.94);
+      border: 2px solid var(--gold-star);
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .seq-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) { .seq-columns { grid-template-columns: 1fr; } }
+
+    .seq-pool, .seq-target {
+      background: rgba(16, 33, 64, 0.78);
+      border: 2px dashed rgba(76, 201, 240, 0.5);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 185px;
+    }
+
+    .seq-target {
+      border-color: var(--holly-green);
+      background: rgba(6, 214, 160, 0.06);
+    }
+
+    .seq-step-card {
+      background: #16315e;
+      border: 2px solid var(--ice-cyan);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .seq-step-card:hover {
+      background: #1f4482;
+      transform: translateX(3px);
+    }
+
+    .seq-target .seq-step-card {
+      border-color: var(--holly-green);
+      background: #133b42;
+    }
+
+    /* Model Purpose Matcher */
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 12px;
+      align-items: center;
+      background: rgba(16, 33, 64, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 720px) { .match-row { grid-template-columns: 1fr; } }
+
+    .match-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--ice-cyan);
+      background: #0b1b36;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+
+    .match-select.ok { border-color: var(--holly-green) !important; background: rgba(6, 214, 160, 0.2) !important; }
+    .match-select.no { border-color: var(--santa-red) !important; background: rgba(230, 57, 70, 0.22) !important; }
+
+  </style>
+</head>
+<body>
+
+  <div class="candy-cane-bar"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="container">
+
+    <header>
+      <div class="holiday-badge">🎅 Saint Nicholas Day Special • 35-Minute Interactive AI Lab 👢</div>
+      <div class="festive-icons">
+        <span class="jingle-icon">🎬</span>
+        <span class="jingle-icon">🎹</span>
+        <span class="jingle-icon">🧠</span>
+        <span class="jingle-icon">🎄</span>
+      </div>
+      <h1 class="workshop-title">Sofia's Saint Nicholas AI Toybox</h1>
+      <p class="subtitle">
+        Fast, hands-on AI experiments with zero sign-ups! Try AI Video & Animation tools, make Holiday Music, and test how AI Neural Networks & Word Maps think.
+      </p>
+
+      <nav class="chapters-nav">
+        <button class="nav-btn active" onclick="goToPage(1)">1. AI Video & Animation Lab</button>
+        <button class="nav-btn" onclick="goToPage(2)">2. AI Music & Sound Lab</button>
+        <button class="nav-btn" onclick="goToPage(3)">3. How AI Thinks (Simulators)</button>
+        <button class="nav-btn" onclick="goToPage(4)">4. Ready to Code Our Game! 🎮</button>
+      </nav>
+    </header>
+
+    <!-- ========================================================
+         PAGE 1: AI VIDEO & ANIMATION STUDIOS (NO SIGNUP + HOW IT WORKS)
+         ======================================================== -->
+    <div class="chapter-page active-page" id="page-1">
+      <div class="workshop-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🎬 Station 1: AI Video & Motion Studios (No Account!)</h2>
+          <span class="chapter-badge">~12 Minutes • Hands-On</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Tool 1 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • No Watermark</span>
+              <h3>1. Upsampler AI Video Generator</h3>
+              <p>Type a holiday scene (or upload a picture) and watch AI generate a moving video clip right in your browser.</p>
+              <div class="brain-pill">
+                <strong>🧠 How the AI model does it (Diffusion + Frame Prediction):</strong> The AI starts with random TV static (noise) and sculpts 24 frames per second, predicting how objects and light should move smoothly from one frame to the next.
+              </div>
+            </div>
+            <div>
+              <a href="https://upsampler.com/free-video-generator-no-signup" target="_blank" rel="noopener noreferrer" class="btn-festive red">🎬 Launch Upsampler ↗</a>
+            </div>
+          </div>
+
+          <!-- Tool 2 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Start & End Frame</span>
+              <h3>2. Flyne AI (First & Last Frame)</h3>
+              <p>Give it a starting picture and an ending picture, and the AI invents the magical transformation between them!</p>
+              <div class="brain-pill">
+                <strong>🧠 How the AI model does it (Motion Interpolation):</strong> Instead of guessing from nothing, the model locks Frame #1 and Frame #24, then calculates the physics and morphing path in between.
+              </div>
+            </div>
+            <div>
+              <a href="https://flyne.ai/free-ai-video-generator/" target="_blank" rel="noopener noreferrer" class="btn-festive">✨ Launch Flyne AI ↗</a>
+            </div>
+          </div>
+
+          <!-- Tool 3 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Camera Control</span>
+              <h3>3. Pixelbin AI Video Generator</h3>
+              <p>Test real movie camera moves like <strong>Zoom In</strong> and <strong>Pan</strong> on any holiday prompt without logging in.</p>
+              <div class="brain-pill">
+                <strong>🧠 How the AI model does it (Camera Conditioning):</strong> The model was trained on tagged movie clips, so words like <em>"Zoom In"</em> shift every pixel outward from the center at a steady speed.
+              </div>
+            </div>
+            <div>
+              <a href="https://www.pixelbin.io/ai-tools/video-generator" target="_blank" rel="noopener noreferrer" class="btn-festive green">🎥 Launch Pixelbin ↗</a>
+            </div>
+          </div>
+
+          <!-- Tool 4 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Quick Doodles to Art</span>
+              <h3>4. Google AutoDraw</h3>
+              <p>Draw a messy boot, candy cane, or reindeer in 3 seconds, and AI instantly guesses what you're drawing and offers clean icons!</p>
+              <div class="brain-pill">
+                <strong>🧠 How the AI model does it (Stroke Recognition):</strong> It doesn't just look at the final picture—it tracks the <em>direction and order</em> of your mouse strokes, comparing them to millions of doodles!
+              </div>
+            </div>
+            <div>
+              <a href="https://www.autodraw.com/" target="_blank" rel="noopener noreferrer" class="btn-festive glass">✏️ Launch AutoDraw ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Holiday Video Prompt Builder -->
+        <div class="sim-box">
+          <h3 style="color: var(--gold-star);">🍿 Quick Holiday Video Prompt Mixer (Copy & Paste into Upsampler/Pixelbin!):</h3>
+          <div class="controls-row">
+            <select class="festive-select" id="v-subj" onchange="buildVidPrompt()">
+              <option value="A tiny glowing reindeer wearing a red scarf in a snowy forest">🦌 Glowing reindeer in snowy forest</option>
+              <option value="A magical winter boot overflowing with sparkling candy canes and toys">👢 Magic Saint Nicholas boot with gifts</option>
+              <option value="A cute space cat riding a golden sleigh past Saturn">🐱 Space cat on a golden sleigh</option>
+            </select>
+            <select class="festive-select" id="v-act" onchange="buildVidPrompt()">
+              <option value="jumps joyfully as golden snowflakes swirl in slow-motion">❄️ Jumps in slow-motion snow</option>
+              <option value="winks at the camera while glowing stars float upward">✨ Winks as stars float up</option>
+            </select>
+            <select class="festive-select" id="v-cam" onchange="buildVidPrompt()">
+              <option value="Slow cinematic Zoom In, 3D Pixar animation style">🎥 Slow Zoom In (3D Pixar)</option>
+              <option value="Aerial drone shot circling the scene, Studio Ghibli style">🚁 Drone Orbit (Anime Style)</option>
+            </select>
+          </div>
+          <div class="prompt-display" id="vid-prompt-out"></div>
+          <button class="btn-festive" style="margin-top: 12px;" onclick="copyText('vid-prompt-out')">📋 Copy Prompt to Test!</button>
+        </div>
+
+
+        <!-- Logical Sequence Puzzle: How AI Video Diffusion Works -->
+        <div class="seq-puzzle-box">
+          <h3 style="color: var(--gold-star);">🧩 Brain Puzzle 1: Put the AI Video Steps in Logical Order!</h3>
+          <p style="color: var(--frost-silver); font-size: 0.95rem;">
+            How does an AI Video model turn your text prompt into a moving clip? Click the steps on the left to build the exact 4-step pipeline on the right!
+          </p>
+          <div class="seq-columns">
+            <div>
+              <div style="font-weight: 700; color: var(--ice-cyan); margin-bottom: 6px;">📦 Mixed-Up AI Steps (Click to add):</div>
+              <div class="seq-pool" id="seq1-pool"></div>
+            </div>
+            <div>
+              <div style="font-weight: 700; color: var(--holly-green); margin-bottom: 6px;">🎯 Your Logical Pipeline (Click to remove):</div>
+              <div class="seq-target" id="seq1-target"></div>
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <button class="btn-festive green" onclick="checkSeq1()">✅ Check Logical Sequence</button>
+            <button class="btn-festive glass" onclick="resetSeq1()">🔄 Shuffle Steps</button>
+            <span id="seq1-feedback" style="font-weight: 700;"></span>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <div></div>
+          <button class="btn-festive" onclick="goToPage(2)">Station 2: AI Music & Sound Lab ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         PAGE 2: AI MUSIC & SOUND LAB (WORKING TOOLS ONLY!)
+         ======================================================== -->
+    <div class="chapter-page" id="page-2">
+      <div class="workshop-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🎹 Station 2: AI Music & Sound Lab (No Account!)</h2>
+          <span class="chapter-badge">~12 Minutes • Hands-On</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Music Tool 1 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Holiday Choir Mode!</span>
+              <h3>1. Google Blob Opera</h3>
+              <p>Drag 4 colorful blobs to sing high or low notes—and click the <strong>Christmas Tree icon</strong> in the corner so they sing holiday carols!</p>
+              <div class="brain-pill">
+                <strong>🧠 How the AI model does it (Neural Audio Synthesis):</strong> It doesn't play pre-recorded songs! A neural network trained on 16 hours of real opera singers generates brand-new vocal sound waves and auto-harmonizes all 4 voices in real time.
+              </div>
+            </div>
+            <div>
+              <a href="https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw" target="_blank" rel="noopener noreferrer" class="btn-festive red">🎤 Launch Blob Opera ↗</a>
+            </div>
+          </div>
+
+          <!-- Music Tool 2 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Visual Grid Sequencer</span>
+              <h3>2. Chrome Music Lab: Song Maker</h3>
+              <p>Click colorful squares to build a melody and drumbeat, switch instruments to <strong>Marimba</strong> or <strong>Synth</strong>, and hit Play!</p>
+              <div class="brain-pill">
+                <strong>🧠 How computers store music (MIDI & Frequencies):</strong> Each row on the grid is a mathematical frequency in <strong>Hertz (Hz)</strong>, and each column is a time step (beat). AI music models predict which colored square comes next!
+              </div>
+            </div>
+            <div>
+              <a href="https://musiclab.chromeexperiments.com/Song-Maker/" target="_blank" rel="noopener noreferrer" class="btn-festive">🎨 Launch Song Maker ↗</a>
+            </div>
+          </div>
+
+          <!-- Music Tool 3 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Text-to-Rhythm</span>
+              <h3>3. Typedrummer</h3>
+              <p>Type any holiday words (like <code>SAINT NICHOLAS</code> or <code>JINGLE BELLS</code>) and hear your words turn into a live drum loop!</p>
+              <div class="brain-pill">
+                <strong>🧠 How it works (Character Mapping):</strong> Every letter from A to Z is mapped to a specific percussion sample (kick, snare, hi-hat), turning spelling patterns into rhythmic loops.
+              </div>
+            </div>
+            <div>
+              <a href="https://typedrummer.com/" target="_blank" rel="noopener noreferrer" class="btn-festive green">🥁 Launch Typedrummer ↗</a>
+            </div>
+          </div>
+
+          <!-- Music Tool 4 -->
+          <div class="portal-card">
+            <div>
+              <span class="free-tag">🔓 No Account • Explore 1,000+ AI Sounds</span>
+              <h3>4. Infinite Drum Machine (Google AI)</h3>
+              <p>Fly around a galaxy of everyday sounds (bells, footsteps in snow, fireworks, drums) organized by AI without any labels!</p>
+              <div class="brain-pill">
+                <strong>🧠 How the AI model does it (Unsupervised Clustering):</strong> Nobody told the AI which sound was a bell or a drum—it listened to the sound waves and grouped similar frequencies close together on a 2D map!
+              </div>
+            </div>
+            <div>
+              <a href="https://experiments.withgoogle.com/ai/drum-machine/view/" target="_blank" rel="noopener noreferrer" class="btn-festive glass">🌌 Launch Sound Galaxy ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Web Audio Holiday Chime Synth -->
+        <div class="sim-box" style="border-color: var(--gold-star);">
+          <h3 style="color: var(--gold-star);">🔔 Mini Synth: Hear Pure Math Frequencies (Hz) in Action!</h3>
+          <div class="pads-row">
+            <button class="sound-pad" onclick="playBell(261.63, 'C4 — 261.6 Hz')">🔔 C4<br><small>261.6 Hz</small></button>
+            <button class="sound-pad" onclick="playBell(293.66, 'D4 — 293.7 Hz')">❄️ D4<br><small>293.7 Hz</small></button>
+            <button class="sound-pad" onclick="playBell(329.63, 'E4 — 329.6 Hz')">🎄 E4<br><small>329.6 Hz</small></button>
+            <button class="sound-pad" onclick="playBell(349.23, 'F4 — 349.2 Hz')">👢 F4<br><small>349.2 Hz</small></button>
+            <button class="sound-pad" onclick="playBell(392.00, 'G4 — 392.0 Hz')">🎁 G4<br><small>392.0 Hz</small></button>
+            <button class="sound-pad" style="border-color: var(--santa-red);" onclick="playJingleBells()">🎅 Jingle Bells!<br><small>AI Sequence</small></button>
+          </div>
+          <p id="synth-msg" style="text-align: center; color: var(--holly-green); font-weight: 700;">
+            Tap any bell or click "Jingle Bells!"
+          </p>
+        </div>
+
+
+        <!-- Model Purpose Matcher Quiz -->
+        <div class="seq-puzzle-box" style="border-color: var(--ice-cyan);">
+          <h3 style="color: var(--ice-cyan);">🎯 Brain Puzzle 2: Match Each AI Model to Its Real Job!</h3>
+          <p style="color: var(--frost-silver); font-size: 0.95rem;">
+            Sofia, pick the right superpower for each AI tool you just tested:
+          </p>
+          <div class="matcher-grid">
+            <div class="match-row">
+              <div><strong>🎤 Google Blob Opera</strong></div>
+              <div>
+                <select class="match-select" id="m-1" data-ans="harm">
+                  <option value="">-- Choose what this AI model does --</option>
+                  <option value="stroke">Tracks mouse strokes in real time to guess messy doodles</option>
+                  <option value="harm">Synthesizes new singing sound waves and harmonizes 4 voices live</option>
+                  <option value="cluster">Groups unlabeled sounds by frequency onto a 2D map</option>
+                  <option value="interp">Invents smooth motion between a First Frame and a Last Frame</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="match-row">
+              <div><strong>🌌 Infinite Drum Machine</strong></div>
+              <div>
+                <select class="match-select" id="m-2" data-ans="cluster">
+                  <option value="">-- Choose what this AI model does --</option>
+                  <option value="stroke">Tracks mouse strokes in real time to guess messy doodles</option>
+                  <option value="harm">Synthesizes new singing sound waves and harmonizes 4 voices live</option>
+                  <option value="cluster">Groups unlabeled sounds by frequency onto a 2D map</option>
+                  <option value="interp">Invents smooth motion between a First Frame and a Last Frame</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="match-row">
+              <div><strong>✨ Flyne AI (Start & End Frame)</strong></div>
+              <div>
+                <select class="match-select" id="m-3" data-ans="interp">
+                  <option value="">-- Choose what this AI model does --</option>
+                  <option value="stroke">Tracks mouse strokes in real time to guess messy doodles</option>
+                  <option value="harm">Synthesizes new singing sound waves and harmonizes 4 voices live</option>
+                  <option value="cluster">Groups unlabeled sounds by frequency onto a 2D map</option>
+                  <option value="interp">Invents smooth motion between a First Frame and a Last Frame</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="match-row">
+              <div><strong>✏️ Google AutoDraw</strong></div>
+              <div>
+                <select class="match-select" id="m-4" data-ans="stroke">
+                  <option value="">-- Choose what this AI model does --</option>
+                  <option value="stroke">Tracks mouse strokes in real time to guess messy doodles</option>
+                  <option value="harm">Synthesizes new singing sound waves and harmonizes 4 voices live</option>
+                  <option value="cluster">Groups unlabeled sounds by frequency onto a 2D map</option>
+                  <option value="interp">Invents smooth motion between a First Frame and a Last Frame</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <button class="btn-festive green" onclick="checkMatcher()">✅ Check Matches</button>
+            <span id="matcher-feedback" style="font-weight: 700;"></span>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn-festive glass" onclick="goToPage(1)">⬅️ Station 1</button>
+          <button class="btn-festive" onclick="goToPage(3)">Station 3: Interactive AI Brain Simulators ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         PAGE 3: INTERACTIVE SIMULATORS (NEURAL NET + EMBEDDINGS)
+         ======================================================== -->
+    <div class="chapter-page" id="page-3">
+      <div class="workshop-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🧠 Station 3: Inside the AI Brain (Interactive Simulators)</h2>
+          <span class="chapter-badge">~10 Minutes • Visual Sims</span>
+        </div>
+
+        <!-- Simulator 1: Saint Nicholas Boot-Filler Neural Network -->
+        <div class="sim-box" style="border-color: var(--holly-green);">
+          <h3 style="color: var(--holly-green);">1. Neural Network Simulator: Saint Nicholas Boot Sorter</h3>
+          <p style="color: var(--frost-silver); font-size: 0.95rem;">
+            An AI Neural Network takes <strong>Inputs</strong> (clues), multiplies them by <strong>Weights</strong> (importance), and checks if the total passes a <strong>Threshold</strong>! Click the clues below to test it:
+          </p>
+
+          <div class="nn-stage">
+            <div class="nn-box">
+              <h4 style="color: var(--ice-cyan); margin-bottom: 8px;">Inputs (Clues)</h4>
+              <button class="clue-btn on" id="c-1" onclick="toggleClue(1)">👢 Polished Boots (+40)</button>
+              <button class="clue-btn on" id="c-2" onclick="toggleClue(2)">🤝 Helped a Friend (+45)</button>
+              <button class="clue-btn" id="c-3" onclick="toggleClue(3)">🍪 Left Cookies (+20)</button>
+            </div>
+
+            <div class="nn-box">
+              <h4 style="color: var(--gold-star); margin-bottom: 8px;">Hidden Neuron Math</h4>
+              <div style="font-size: 2.3rem; margin: 6px 0;">⚙️⚡🧠</div>
+              <p id="nn-score" style="font-family: 'Fira Code', monospace; color: var(--holly-green); font-weight: 700;">
+                Score: 85 / 105
+              </p>
+              <p style="font-size: 0.85rem; color: var(--frost-silver);">Threshold needed: <strong>50</strong></p>
+            </div>
+
+            <div class="nn-box" id="nn-out" style="border-color: var(--holly-green);">
+              <h4 style="color: var(--holly-green); margin-bottom: 8px;">AI Decision</h4>
+              <div id="nn-icon" style="font-size: 3.2rem; margin: 4px 0;">🎁🍬</div>
+              <strong id="nn-label" style="color: var(--gold-star);">Sweets & Toys in Boots!</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator 2: Google Embedding Projector & Quick Check -->
+        <div class="sim-box">
+          <h3 style="color: var(--ice-cyan);">2. Explore a Real 3D Word Galaxy (Google Embedding Projector)</h3>
+          <p style="color: var(--frost-silver); margin: 8px 0;">
+            Just like the <em>Infinite Drum Machine</em> grouped similar sounds together, Large Language Models place words with similar meanings close together in 3D space! Click below to fly through thousands of real AI word vectors:
+          </p>
+          <a href="https://projector.tensorflow.org/" target="_blank" rel="noopener noreferrer" class="btn-festive">🌌 Open 3D Word Galaxy ↗</a>
+
+
+          <div class="seq-puzzle-box" style="margin-top: 20px;">
+            <h4 style="color: var(--gold-star);">🧩 Brain Puzzle 3: Put the Neural Network Thinking Order Together!</h4>
+            <p style="color: var(--frost-silver); font-size: 0.93rem;">
+              In what logical order does a Neural Network process information to decide what goes into Sofia's boots?
+            </p>
+            <div class="seq-columns">
+              <div>
+                <div style="font-weight: 700; color: var(--ice-cyan); margin-bottom: 6px;">📦 Mixed-Up Steps:</div>
+                <div class="seq-pool" id="seq2-pool"></div>
+              </div>
+              <div>
+                <div style="font-weight: 700; color: var(--holly-green); margin-bottom: 6px;">🎯 Your Logical Order:</div>
+                <div class="seq-target" id="seq2-target"></div>
+              </div>
+            </div>
+            <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+              <button class="btn-festive green" onclick="checkSeq2()">✅ Check Neural Order</button>
+              <button class="btn-festive glass" onclick="resetSeq2()">🔄 Shuffle</button>
+              <span id="seq2-feedback" style="font-weight: 700;"></span>
+            </div>
+          </div>
+
+          <div class="quick-check">
+            <h4 style="color: var(--gold-star);">⚡ Quick Lightning Question:</h4>
+            <p>Why does an AI place <strong>"Boot"</strong> and <strong>"Stocking"</strong> right next to each other on its 3D map?</p>
+            <div class="quiz-row" id="q-sim">
+              <button class="q-btn" onclick="checkQ('q-sim', this, true)">A) Because they are used in similar contexts and have related meanings</button>
+              <button class="q-btn" onclick="checkQ('q-sim', this, false)">B) Because they have the exact same number of letters</button>
+            </div>
+            <p id="fb-q-sim" style="margin-top: 8px; font-weight: 700; display: none;"></p>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn-festive glass" onclick="goToPage(2)">⬅️ Station 2</button>
+          <button class="btn-festive" onclick="goToPage(4)">Finish Warm-Up & Start Coding Our Game! 🎮➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         PAGE 4: WARM-UP COMPLETE -> TRANSITION TO CODING THE GAME
+         ======================================================== -->
+    <div class="chapter-page" id="page-4">
+      <div class="workshop-panel" style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 10px;">🎅👢🎬🎹🎮✨</div>
+        <h2 class="panel-title" style="justify-content: center; margin-bottom: 12px;">
+          Awesome Job, Sofia! AI Warm-Up Complete!
+        </h2>
+        <p style="font-size: 1.15rem; color: var(--frost-silver); max-width: 660px; margin: 0 auto 24px auto;">
+          You just explored <strong>AI Video Diffusion</strong>, <strong>Neural Audio Synthesis</strong>, <strong>Webcam Computer Vision</strong>, and <strong>Neural Network Weights</strong>!
+        </p>
+
+        <div style="background: rgba(6, 214, 160, 0.14); border: 2px solid var(--holly-green); border-radius: 22px; padding: 24px; max-width: 620px; margin: 0 auto 24px auto;">
+          <h3 style="color: var(--holly-green); margin-bottom: 8px;">🚀 Next Mission: Let's Build Our Holiday Game in Python!</h3>
+          <p style="color: var(--snow-white);">
+            Switch over to <strong>Visual Studio Code</strong> with your teacher to code your own interactive Christmas game from scratch!
+          </p>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <button class="btn-festive red" onclick="celebrate()">🎉 Celebrate with Jingle Bells!</button>
+          <button class="btn-festive glass" onclick="goToPage(1)">🔄 Back to Station 1</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================
+       1. SNOWFALL BACKGROUND
+       ========================================================= */
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let sw = snowCanvas.width = window.innerWidth;
+    let sh = snowCanvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      sw = snowCanvas.width = window.innerWidth;
+      sh = snowCanvas.height = window.innerHeight;
+    });
+
+    class Snowflake {
+      constructor() { this.reset(true); }
+      reset(init = false) {
+        this.x = Math.random() * sw;
+        this.y = init ? Math.random() * sh : -10;
+        this.r = Math.random() * 2.8 + 1.2;
+        this.vy = Math.random() * 1.1 + 0.4;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.alpha = Math.random() * 0.6 + 0.25;
+      }
+      update() {
+        this.y += this.vy;
+        this.x += this.vx;
+        if (this.y > sh + 10) this.reset(false);
+      }
+      draw() {
+        sCtx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+        sCtx.beginPath();
+        sCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+    }
+
+    const flakes = Array.from({ length: 65 }, () => new Snowflake());
+    function animateSnow() {
+      sCtx.clearRect(0, 0, sw, sh);
+      flakes.forEach(f => { f.update(); f.draw(); });
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    /* =========================================================
+       2. WEB AUDIO API FESTIVE BELLS
+       ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+
+    function playBell(freq, label) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        if (actx.state === 'suspended') actx.resume();
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      } catch (e) {}
+
+      if (label) {
+        document.getElementById('synth-msg').innerText = `🔔 Playing sound wave: ${label}`;
+      }
+    }
+
+    function playJingleBells() {
+      const E4 = 329.63, G4 = 392.00, C4 = 261.63, D4 = 293.66;
+      const melody = [
+        [E4, 0], [E4, 210], [E4, 420],
+        [E4, 760], [E4, 970], [E4, 1180],
+        [E4, 1520], [G4, 1730], [C4, 1940], [D4, 2150], [E4, 2360]
+      ];
+      melody.forEach(([freq, delay]) => setTimeout(() => playBell(freq, null), delay));
+      document.getElementById('synth-msg').innerText = '🎅 Playing Jingle Bells sequence!';
+    }
+
+    /* =========================================================
+       3. PAGE NAVIGATION
+       ========================================================= */
+    function goToPage(num) {
+      playBell(523.25, null);
+      document.querySelectorAll('.chapter-page').forEach(p => p.classList.remove('active-page'));
+      document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i + 1 === num));
+      const el = document.getElementById(`page-${num}`);
+      if (el) {
+        el.classList.add('active-page');
+        window.scrollTo({ top: el.offsetTop - 25, behavior: 'smooth' });
+      }
+    }
+
+    /* =========================================================
+       4. VIDEO PROMPT BUILDER & CLIPBOARD
+       ========================================================= */
+    function buildVidPrompt() {
+      const s = document.getElementById('v-subj').value;
+      const a = document.getElementById('v-act').value;
+      const c = document.getElementById('v-cam').value;
+      document.getElementById('vid-prompt-out').innerText = `"${s} that ${a}. ${c}."`;
+    }
+    buildVidPrompt();
+
+    function copyText(elId) {
+      const txt = document.getElementById(elId).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        playBell(659.25, null);
+        alert('📋 Prompt copied! Paste it into Upsampler or Pixelbin!');
+      });
+    }
+
+    /* =========================================================
+       5. NEURAL NETWORK SIMULATOR
+       ========================================================= */
+    const clues = { 1: true, 2: true, 3: false };
+    const weights = { 1: 40, 2: 45, 3: 20 };
+
+    function toggleClue(id) {
+      clues[id] = !clues[id];
+      document.getElementById(`c-${id}`).classList.toggle('on', clues[id]);
+      playBell(clues[id] ? 523.25 : 261.63, null);
+
+      const score = (clues[1] ? weights[1] : 0) + (clues[2] ? weights[2] : 0) + (clues[3] ? weights[3] : 0);
+      document.getElementById('nn-score').innerText = `Score: ${score} / 105`;
+
+      const out = document.getElementById('nn-out');
+      if (score >= 50) {
+        out.style.borderColor = '#06d6a0';
+        document.getElementById('nn-icon').innerText = '🎁🍬';
+        document.getElementById('nn-label').innerText = 'Sweets & Toys in Boots!';
+        document.getElementById('nn-label').style.color = '#ffd166';
+      } else {
+        out.style.borderColor = '#e63946';
+        document.getElementById('nn-icon').innerText = '🪵🧅';
+        document.getElementById('nn-label').innerText = 'Oops! Only a Wooden Twig!';
+        document.getElementById('nn-label').style.color = '#ff758f';
+      }
+    }
+
+    /* =========================================================
+       6. QUICK QUIZ & CELEBRATION
+       ========================================================= */
+    function checkQ(groupId, btn, isOk) {
+      const group = document.getElementById(groupId);
+      const fb = document.getElementById(`fb-${groupId}`);
+      group.querySelectorAll('.q-btn').forEach(b => b.classList.remove('ok', 'no'));
+      fb.style.display = 'block';
+      if (isOk) {
+        btn.classList.add('ok');
+        playBell(659.25, null);
+        fb.style.color = '#06d6a0';
+        fb.innerText = '🌟 Spot on, Sofia!';
+      } else {
+        btn.classList.add('no');
+        playBell(185, null);
+        fb.style.color = '#ff758f';
+        fb.innerText = '❄️ Try the other one!';
+      }
+    }
+
+    function celebrate() {
+      playJingleBells();
+      for (let i = 0; i < 50; i++) flakes.push(new Snowflake());
+    }
+  
+    /* =========================================================
+       7. LOGICAL SEQUENCE PUZZLES & MODEL PURPOSE MATCHER
+       ========================================================= */
+    const seq1Correct = [
+      "1️⃣ Read the text prompt and break words into tokens",
+      "2️⃣ Start with a screen full of random TV static (noise)",
+      "3️⃣ Gradually sculpt the static into clear shapes matching the prompt",
+      "4️⃣ Predict smooth motion across 24 frames per second to make a video"
+    ];
+    let s1Pool = [], s1Target = [];
+
+    function resetSeq1() {
+      s1Pool = [...seq1Correct].sort(() => Math.random() - 0.5);
+      s1Target = [];
+      document.getElementById('seq1-feedback').innerText = '';
+      renderSeq('seq1-pool', 'seq1-target', s1Pool, s1Target, renderSeq1);
+    }
+    function renderSeq1() {
+      renderSeq('seq1-pool', 'seq1-target', s1Pool, s1Target, renderSeq1);
+    }
+
+    const seq2Correct = [
+      "1️⃣ Collect Input clues (e.g., Polished Boots = Yes)",
+      "2️⃣ Multiply each clue by its Weight (how important it is)",
+      "3️⃣ Add all weighted points together in the Hidden Layer",
+      "4️⃣ Compare total score to the Threshold to make the final Output decision"
+    ];
+    let s2Pool = [], s2Target = [];
+
+    function resetSeq2() {
+      s2Pool = [...seq2Correct].sort(() => Math.random() - 0.5);
+      s2Target = [];
+      document.getElementById('seq2-feedback').innerText = '';
+      renderSeq('seq2-pool', 'seq2-target', s2Pool, s2Target, renderSeq2);
+    }
+    function renderSeq2() {
+      renderSeq('seq2-pool', 'seq2-target', s2Pool, s2Target, renderSeq2);
+    }
+
+    function renderSeq(poolId, targetId, poolArr, targetArr, rerenderFn) {
+      const poolEl = document.getElementById(poolId);
+      const targetEl = document.getElementById(targetId);
+      poolEl.innerHTML = '';
+      targetEl.innerHTML = '';
+
+      poolArr.forEach((step, idx) => {
+        const div = document.createElement('div');
+        div.className = 'seq-step-card';
+        div.innerHTML = `<span>${step.replace(/^\d️⃣\s/, '')}</span><span>➕</span>`;
+        div.onclick = () => {
+          playBell(523.25, null);
+          targetArr.push(poolArr.splice(idx, 1)[0]);
+          rerenderFn();
+        };
+        poolEl.appendChild(div);
+      });
+
+      targetArr.forEach((step, idx) => {
+        const div = document.createElement('div');
+        div.className = 'seq-step-card';
+        div.innerHTML = `<span><strong>Step ${idx + 1}:</strong> ${step.replace(/^\d️⃣\s/, '')}</span><span>↩️</span>`;
+        div.onclick = () => {
+          playBell(392.00, null);
+          poolArr.push(targetArr.splice(idx, 1)[0]);
+          rerenderFn();
+        };
+        targetEl.appendChild(div);
+      });
+    }
+
+    function checkSeq1() {
+      const fb = document.getElementById('seq1-feedback');
+      if (JSON.stringify(s1Target) === JSON.stringify(seq1Correct)) {
+        playBell(659.25, null);
+        fb.style.color = '#06d6a0';
+        fb.innerText = '🌟 Nailed it, Sofia! That is the exact AI Diffusion video pipeline!';
+      } else {
+        playBell(185, null);
+        fb.style.color = '#ff758f';
+        fb.innerText = '❄️ Not quite! Make sure all 4 steps are in order from text prompt to 24fps video.';
+      }
+    }
+
+    function checkSeq2() {
+      const fb = document.getElementById('seq2-feedback');
+      if (JSON.stringify(s2Target) === JSON.stringify(seq2Correct)) {
+        playBell(659.25, null);
+        fb.style.color = '#06d6a0';
+        fb.innerText = '🌟 Brilliant, Sofia! Input -> Weights -> Sum -> Threshold Output!';
+      } else {
+        playBell(185, null);
+        fb.style.color = '#ff758f';
+        fb.innerText = '❄️ Check the order! Remember: clues come in first, threshold check happens at the end.';
+      }
+    }
+
+    function checkMatcher() {
+      const ids = ['m-1', 'm-2', 'm-3', 'm-4'];
+      let allRight = true;
+      ids.forEach(id => {
+        const sel = document.getElementById(id);
+        sel.classList.remove('ok', 'no');
+        if (sel.value === sel.dataset.ans) {
+          sel.classList.add('ok');
+        } else {
+          sel.classList.add('no');
+          allRight = false;
+        }
+      });
+      const fb = document.getElementById('matcher-feedback');
+      if (allRight) {
+        playBell(659.25, null);
+        fb.style.color = '#06d6a0';
+        fb.innerText = '🌟 4/4 Perfect! You know what every AI model is built for!';
+      } else {
+        playBell(185, null);
+        fb.style.color = '#ff758f';
+        fb.innerText = '❄️ Fix the red boxes and check again!';
+      }
+    }
+
+    resetSeq1();
+    resetSeq2();
+
+  </script>
+</body>
+</html>
